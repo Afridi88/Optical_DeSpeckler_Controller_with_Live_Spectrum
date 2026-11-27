@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optical-despeckler-controller"
+version = "0.1.0"
+description = "USB controller and microphone-based calibration for an optical de-speckler"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+
+[project.optional-dependencies]
+audio = ["numpy", "sounddevice"]
+standalone = ["numpy", "sounddevice", "PyQt6", "pyqtgraph"]
+
+[project.gui-scripts]
+despeckler-controller = "despeckler.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["despeckler*"]
